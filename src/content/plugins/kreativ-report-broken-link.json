@@ -10,7 +10,7 @@
   "detailItems": [
     {
       "title": "Visitor reports, without crawling",
-      "body": "Adds a report button to enabled post types. Visitors flag the page and can optionally submit the specific broken URL when that setting is enabled. The plugin does not crawl or automatically check links."
+      "body": "Adds a customizable report button before or after content on enabled post types. Visitors flag the page and can optionally submit the specific broken URL when that setting is enabled. The plugin does not crawl or automatically check links."
     },
     {
       "title": "A dashboard for follow-up",
@@ -27,7 +27,7 @@
     "alt": "Broken link reports dashboard with filters and status actions",
     "caption": "Visitor reports, ready to review in WordPress.",
     "width": 1440,
-    "height": 620
+    "height": 684
   },
   "supportingLinks": [
     {
@@ -39,8 +39,8 @@
       "href": "/research/2026-10-09/plugins/plugin-workflows.json"
     }
   ],
-  "lastUpdated": "November 23, 2026",
-  "lastUpdatedIso": "2026-11-23",
+  "lastUpdated": "December 2, 2026",
+  "lastUpdatedIso": "2026-12-02",
   "additionalSections": [
     {
       "title": "A useful boundary",
@@ -70,17 +70,17 @@
   "sortOrder": 1,
   "quickStart": [
     "Install Kreativ Report Broken Link from Plugins → Add New Plugin, or upload the ZIP, then activate it.",
-    "Open Broken Links → Settings to choose post types and notifications. Optionally enable the broken link URL field; it is disabled by default.",
+    "Open Report Broken Links → Settings to choose post types and notifications. Optionally enable the broken link URL field; it is disabled by default.",
     "Open a published post as a visitor and submit a report. The plugin does not scan URLs automatically.",
-    "Open Broken Links → Reports, inspect the page or reported URL, repair the link, and resolve the report. Export CSV when needed."
+    "Open Report Broken Links → Reports, inspect the page or reported URL, repair the link, and resolve the report. Export CSV when needed."
   ],
   "release": {
-    "version": "1.5.1",
-    "updated": "2026-11-03",
+    "version": "1.5.2",
+    "updated": "2026-11-30",
     "wordpress": "5.8",
     "php": "7.4+",
-    "tested": "6.9.12",
-    "checked": "2026-11-23",
+    "tested": "7.1.5",
+    "checked": "2026-12-02",
     "source": "https://wordpress.org/plugins/kreativ-report-broken-link/"
   },
   "screenshots": [
@@ -88,22 +88,22 @@
       "src": "/images/kreativ-report-broken-link/report.png",
       "label": "Report a page or optionally submit the broken URL",
       "alt": "Visitor-facing broken link report button and optional URL field",
-      "width": 1425,
-      "height": 583
+      "width": 1440,
+      "height": 684
     },
     {
       "src": "/images/kreativ-report-broken-link/dashboard.png",
       "label": "Review and filter reports in WordPress",
       "alt": "Broken link reports dashboard with filters and status actions",
       "width": 1440,
-      "height": 620
+      "height": 684
     },
     {
       "src": "/images/kreativ-report-broken-link/settings.png",
       "label": "Configure reporting, notifications, privacy and retention",
       "alt": "Broken link reporting settings in WordPress",
-      "width": 1425,
-      "height": 935
+      "width": 1440,
+      "height": 1230
     }
   ]
 }

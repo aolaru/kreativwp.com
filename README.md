@@ -120,3 +120,7 @@ The default local reviewer username is `theme_reviewer`; override it with `THEME
 The site works without external accounts. The updates form currently opens a prepared email; it is not an automatic subscription. To enable a real subscription, first choose a provider and confirm that its HTTPS endpoint accepts a standard POST with an `email` field and provides appropriate confirmation and privacy information. Set the GitHub repository Actions variable `PUBLIC_NEWSLETTER_FORM_ACTION` to that endpoint and update the privacy page with the provider and its policy. Test the complete subscription and unsubscribe flow before announcing it.
 
 To enable the optional Google Analytics event integration, set the GitHub Actions variable `PUBLIC_GOOGLE_ANALYTICS_ID` to the measurement ID. The site also uses Cloudflare Web Analytics; configure analytics and any consent controls in line with your actual requirements before enabling another service. `PUBLIC_GOOGLE_SITE_VERIFICATION` is optional. These public build values are not secrets. With no values set, the manual email fallback and existing privacy copy remain in place.
+
+### Product version checks
+
+Run `npm run check:products` to compare the Kreativ product pages against the WordPress.org directory and Kreativ Core's GitHub source. The weekly GitHub Actions diagnostic runs the same check. A mismatch or unavailable source causes a failed diagnostic for editorial review; it does not change content or claim a release was tested. Check features, screenshots, and compatibility before updating the website.

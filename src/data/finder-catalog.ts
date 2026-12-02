@@ -15,7 +15,7 @@ export async function getFinderCatalog() {
       rank: editorialRank(entry.id, "plugins") ?? 99
     })), ...products.filter((entry) => entry.data.live).map((entry) => ({
       id: entry.id, name: entry.data.name, href: `/plugins/${entry.id}/`,
-      tags: entry.id === "kreativ-report-broken-link" ? ["broken-links"] : entry.id === "kreativ-broken-image-finder" ? ["broken-images"] : entry.id === "kreativ-smart-related-posts" ? ["related-posts"] : [],
+      tags: entry.id === "kreativ-report-broken-link" ? ["broken-links"] : entry.id === "kreativ-broken-image-finder" ? ["broken-images"] : entry.id === "kreativ-smart-related-posts" ? ["related-posts"] : entry.id === "kreativ-internal-links-audit" ? ["internal-links"] : [],
       free: true, rank: 99, ownProduct: true
     }))]
   };

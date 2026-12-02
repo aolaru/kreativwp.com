@@ -1,0 +1,27 @@
+{
+  "title": "Kreativ Link Audit Is Now on WordPress.org",
+  "description": "Kreativ Link Audit and Editorial Suggestions is now available in the WordPress.org plugin directory.",
+  "metaDescription": "Find orphaned content and review internal link suggestions with Kreativ Link Audit and Editorial Suggestions, now on WordPress.org.",
+  "published": "2026-12-01",
+  "publishedLabel": "December 1, 2026",
+  "tag": "Plugin update",
+  "kind": "release",
+  "intro": "Kreativ Link Audit and Editorial Suggestions is now available for free in the WordPress.org plugin directory.",
+  "sectionTitle": "What you can do",
+  "items": [
+    {
+      "title": "Find gaps in your internal links",
+      "body": "Review orphaned content, posts with few internal links, and incoming and outgoing links across the post types you choose.",
+      "href": "/plugins/kreativ-internal-links-audit/",
+      "linkLabel": "Explore the plugin"
+    },
+    {
+      "title": "Keep editorial control",
+      "body": "Review local suggestions, preview a link or add an eligible high-scoring suggestion, and use History to undo while the post remains unchanged. Scans never change posts."
+    },
+    {
+      "title": "Know the boundaries",
+      "body": "The audit examines stored content links, not menus, theme templates, rendered shortcodes, or page-builder metadata. Suggestions are editorial signals, not search rankings."
+    }
+  ]
+}

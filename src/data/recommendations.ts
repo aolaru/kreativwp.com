@@ -9,7 +9,7 @@ export const pluginJobs = [
   ["maintenance", "Redirects or media maintenance"], ["backups", "Backups"],
   ["seo", "SEO"], ["email", "Email delivery"], ["ecommerce", "Ecommerce"],
   ["images", "Image optimization"], ["translation", "Translation"], ["events", "Events"],
-  ["content", "Tables and structured content"], ["broken-images", "Find broken images"], ["broken-links", "Collect broken link reports"], ["related-posts", "Show related posts"], ["development", "Developer diagnostics"],
+  ["content", "Tables and structured content"], ["broken-images", "Find broken images"], ["broken-links", "Collect broken link reports"], ["related-posts", "Show related posts"], ["internal-links", "Audit internal links"], ["development", "Developer diagnostics"],
   ["accessibility", "Accessibility assistance"], ["page-builder", "Visual page building"]
 ];
 
@@ -46,7 +46,7 @@ export function recommendPlugins(catalog: Catalog, options: FinderOptions) {
     maintenance: ["redirection"], images: ["shortpixel"], translation: ["translatepress-multilingual"],
     events: ["the-events-calendar"], content: ["tablepress"], development: ["query-monitor"],
     accessibility: ["wp-accessibility"], "page-builder": ["elementor"],
-    "broken-images": ["kreativ-broken-image-finder"], "broken-links": ["kreativ-report-broken-link"], "related-posts": ["kreativ-smart-related-posts"]
+    "broken-images": ["kreativ-broken-image-finder"], "broken-links": ["kreativ-report-broken-link"], "related-posts": ["kreativ-smart-related-posts"], "internal-links": ["kreativ-internal-links-audit"]
   };
   for (const job of jobs) {
     if (existing.has(job)) { notes.push(`You already have ${job} covered. Review that setup before adding an overlapping plugin.`); continue; }

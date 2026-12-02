@@ -9,42 +9,91 @@
   "detailTitle": "What the plugin does",
   "detailItems": [
     {
-      "title": "Audit your content",
-      "body": "Run a resumable scan of stored published posts, pages, and enabled public post types. Review orphaned content, weak links, and a searchable link explorer."
+      "title": "Find gaps in your internal links",
+      "body": "Scan published posts, pages, and enabled public post types to review orphaned content, posts with few internal links, and incoming and outgoing links."
     },
     {
-      "title": "Find relevant opportunities",
-      "body": "Suggestions are generated locally using title, category, tag, and keyword overlap. Review each suggestion in context."
+      "title": "Review relevant suggestions",
+      "body": "Suggestions use titles, categories, tags, and content. Preview an insertion or add an eligible high-scoring suggestion; links are added in a separate paragraph without replacing existing text."
     },
     {
-      "title": "Stay in control",
-      "body": "Preview a proposed insertion before confirming it. Undo supported insertions while preserving later edits elsewhere in the content."
+      "title": "Keep the final say",
+      "body": "Scans do not change posts. An authorized administrator can insert eligible links and undo them from History while the post remains unchanged. Export reports as CSV."
     }
   ],
-  "ctaTitle": "Availability",
-  "ctaLines": [
-    "Version 1.0.3 was submitted to the WordPress.org Plugin Directory for review.",
-    "A public directory listing was not found when checked on November 23, 2026. Review status has not been independently confirmed."
-  ],
-  "lastUpdated": "November 23, 2026",
-  "lastUpdatedIso": "2026-11-23",
+  "ctaTitle": "Get the plugin",
+  "ctaLines": [],
+  "lastUpdated": "December 1, 2026",
+  "lastUpdatedIso": "2026-12-01",
   "additionalSections": [
     {
-      "title": "How it works",
+      "title": "What to keep in mind",
       "items": [
         {
-          "title": "Local analysis",
-          "body": "Analysis runs on your WordPress installation. No external service, account, tracking, or paid upgrade is required."
+          "title": "Review your site’s full linking picture",
+          "body": "Analysis covers stored content links, not navigation menus, theme templates, rendered shortcodes, or page-builder metadata. A post reported as orphaned may still be reachable elsewhere."
         },
         {
-          "title": "Editorial review",
-          "body": "Scans do not change content. Adding a link requires an authorized editor to preview and confirm the change."
+          "title": "Editorial control",
+          "body": "Suggestions are a bounded set of editorial signals, not search rankings. Complex or ambiguous content may require a manual edit. Undo is available while the post remains unchanged."
+        },
+        {
+          "title": "Local analysis",
+          "body": "The plugin runs on your WordPress site without an external service or tracking. Active scans can continue through WordPress cron when the site receives traffic."
         }
       ]
     }
   ],
-  "live": false,
-  "homepageStatus": "Awaiting WordPress.org review",
-  "statusPhase": "in-development",
-  "sortOrder": 3
+  "live": true,
+  "homepageStatus": "Free on WordPress.org",
+  "statusPhase": "live",
+  "sortOrder": 3,
+  "ctaHref": "https://wordpress.org/plugins/kreativ-link-audit-suggestions/",
+  "ctaLabel": "View on WordPress.org",
+  "downloadHref": "https://downloads.wordpress.org/plugin/kreativ-link-audit-suggestions.latest-stable.zip",
+  "quickStart": [
+    "Install Kreativ Link Audit and Editorial Suggestions from Plugins → Add New Plugin, or upload the ZIP, then activate it.",
+    "Open Internal Links Manager → Settings and choose the public post types to analyze.",
+    "Open Internal Links Manager → Dashboard and select Complete refresh. Review the orphaned content report and suggestions.",
+    "Preview a suggestion or add an eligible high-scoring link. Check the resulting post; use History to undo while the post remains unchanged."
+  ],
+  "release": {
+    "version": "1.0.5",
+    "updated": "2026-11-30",
+    "wordpress": "6.2",
+    "php": "7.4",
+    "tested": "7.1.5",
+    "checked": "2026-12-01",
+    "source": "https://wordpress.org/plugins/kreativ-link-audit-suggestions/"
+  },
+  "screenshots": [
+    {
+      "src": "/images/kreativ-link-audit/screenshot-1.jpg",
+      "label": "Dashboard with scan status and internal-link overview",
+      "alt": "Internal Links Manager dashboard showing scan status and link overview",
+      "width": 1126,
+      "height": 714
+    },
+    {
+      "src": "/images/kreativ-link-audit/screenshot-2.jpg",
+      "label": "High-scoring suggestions with preview and link actions",
+      "alt": "Internal link suggestions with preview and eligible add-link actions",
+      "width": 1126,
+      "height": 567
+    },
+    {
+      "src": "/images/kreativ-link-audit/screenshot-3.jpg",
+      "label": "Orphaned content report with filters and suggested links",
+      "alt": "Orphaned content report with filters and suggested links",
+      "width": 1126,
+      "height": 850
+    }
+  ],
+  "homepageScreenshot": {
+    "src": "/images/kreativ-link-audit/screenshot-1.jpg",
+    "alt": "Internal Links Manager dashboard showing scan status and link overview",
+    "caption": "A clear overview of your internal links.",
+    "width": 1126,
+    "height": 714
+  }
 }

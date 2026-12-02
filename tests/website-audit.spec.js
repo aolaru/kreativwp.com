@@ -36,3 +36,16 @@ test('product pages have usable previews and are discoverable in sitemap and soc
   await page.goto('/themes/astra/');
   await expect(page.getByRole('link',{name:'Visit official site ↗'}).first()).toBeVisible();
 });
+
+test('Kreativ Core is discoverable as a free theme and links to its directory release', async ({page}) => {
+  await page.goto('/themes/');
+  await page.locator('.library-filter__details summary').click();
+  await page.getByRole('button', {name:'Free', exact:true}).click();
+  const search = page.getByLabel('Search themes by name');
+  await search.fill('Kreativ Core');
+  await expect(page.locator('[data-library-card]:visible').filter({hasText:'Kreativ Core'})).toBeVisible();
+  await page.goto('/products/kreativ-core/');
+  await expect(page.getByRole('link',{name:'Get the free theme ↗'})).toHaveAttribute('href','https://wordpress.org/themes/kreativ-core/');
+  await expect(page.locator('.core-facts')).toContainText('1.0.23');
+  await expect(page.locator('.core-facts')).toContainText('1.1.0');
+});

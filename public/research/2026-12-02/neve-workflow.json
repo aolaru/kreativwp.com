@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "theme": "Neve",
+  "themeVersion": "4.2.20",
+  "wordpressVersion": "7.1.5",
+  "phpVersion": "8.5.3",
+  "database": "MySQL 8.4",
+  "environment": "Isolated local WordPress installation on macOS, PHP development server, Chromium, free theme, WordPress core blocks, no starter-site imports or companion theme plugins.",
+  "fixture": "scripts/theme-review-fixture.php",
+  "checks": {
+    "desktop": {"viewport": "1200x900", "representativeTextVisible": true, "coreBlockColumns": 3, "horizontalPageOverflow": false},
+    "mobile": {"viewport": "375x812", "horizontalPageOverflow": false, "navigationExpanded": true, "journalLinkVisibleAfterTransition": true},
+    "pageErrors": []
+  },
+  "limitations": ["A small layout and navigation check, not an accessibility audit or production performance benchmark.", "The block editor save workflow, starter-site imports, premium features, WooCommerce, integrations, updates, and support were not tested."]
+}

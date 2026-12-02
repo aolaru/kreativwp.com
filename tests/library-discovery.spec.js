@@ -190,11 +190,11 @@ test("mobile grids are balanced, bounded, and do not overflow in either theme", 
   }
 });
 
-test("without JavaScript all profiles remain readable and filter controls stay hidden", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+test("without JavaScript all profiles remain readable and filter controls stay hidden", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   for (const [path, count] of [["/themes/", themeNames.length], ["/plugins/", pluginNames.length]]) {
-    await page.goto(`http://127.0.0.1:5500${path}`);
+    await page.goto(path);
     await expect(page.locator("[data-library-card]:visible")).toHaveCount(count);
     await expect(page.locator("[data-library-filter]")).toBeHidden();
     await expect(page.locator("[data-library-more]")).toBeHidden();

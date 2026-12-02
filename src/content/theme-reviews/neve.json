@@ -1,23 +1,74 @@
 {
   "title": "Neve Theme Review",
-  "description": "A documentation-led profile of Neve’s lightweight positioning, editor compatibility, and broad site-type fit.",
-  "metaDescription": "A transparently scoped, documentation-led Neve WordPress theme profile from KreativWP.",
+  "description": "A scoped look at free Neve with WordPress core blocks and mobile navigation.",
+  "metaDescription": "A scoped hands-on check of the free Neve WordPress theme, with version details and screenshots.",
   "category": "Theme review",
-  "updated": "2026-09-19",
-  "updatedLabel": "September 19, 2026",
+  "updated": "2026-12-02",
+  "updatedLabel": "December 2, 2026",
   "isPlaceholder": false,
   "themeName": "Neve",
   "developer": "Themeisle",
   "previewStyle": "neve",
   "freeVersion": "Available",
   "price": "Check current plans on the official site",
-  "highlights": ["The official listing describes compatibility with the block editor, popular page builders, and WooCommerce", "The theme is positioned for blogs, businesses, agencies, portfolios, and stores", "Its responsive workflow includes mobile-oriented customization controls"],
+  "highlights": [
+    "The official listing describes compatibility with the block editor, popular page builders, and WooCommerce",
+    "The theme is positioned for blogs, businesses, agencies, portfolios, and stores",
+    "Its responsive workflow includes mobile-oriented customization controls"
+  ],
   "bestFor": "Teams comparing a broad, flexible starter theme across editor and page-builder workflows.",
-  "researchMethod": "documented-research",
-  "researchScope": "This profile cross-checks Neve’s current WordPress.org listing and official product site. It describes documented fit and workflow rather than independently measured speed.",
-  "caveats": "No controlled install, Core Web Vitals benchmark, or compatibility test has been completed. Confirm premium feature availability and pricing directly with the vendor.",
+  "researchMethod": "hands-on",
+  "researchScope": "We installed the free theme in an isolated WordPress site and checked a representative core-block page at desktop and mobile widths, plus opening mobile navigation. Official documentation supports the separate feature summary.",
+  "caveats": "This limited test does not establish production performance, accessibility conformance, editor-save behavior, starter-site import quality, WooCommerce or plugin compatibility, premium value, updates, or support quality. Confirm current pricing and features with the vendor.",
   "thumbnail": "https://ts.w.org/wp-content/themes/neve/screenshot.png?ver=4.2.11",
   "thumbnailAlt": "Neve theme screenshot from its WordPress.org listing",
-  "sources": [{ "label": "Neve on WordPress.org", "href": "https://wordpress.org/themes/neve/" }, { "label": "Neve official site", "href": "https://themeisle.com/themes/neve/" }],
-  "officialUrl": "https://themeisle.com/themes/neve/"
+  "sources": [
+    {
+      "label": "Neve on WordPress.org",
+      "href": "https://wordpress.org/themes/neve/"
+    },
+    {
+      "label": "Neve official site",
+      "href": "https://themeisle.com/themes/neve/"
+    }
+  ],
+  "officialUrl": "https://themeisle.com/themes/neve/",
+  "handsOnTest": {
+    "date": "2026-12-02",
+    "themeVersion": "4.2.20",
+    "wordpressVersion": "7.1.5",
+    "phpVersion": "8.5.3",
+    "environment": "Isolated local WordPress installation on macOS; MySQL 8.4; Chromium; free theme and WordPress core blocks; no starter-site import or companion theme plugins.",
+    "checks": [
+      {
+        "title": "A representative page",
+        "detail": "The page rendered its sample text and three core-block columns at 1200px; no horizontal page overflow was observed."
+      },
+      {
+        "title": "Mobile layout and menu",
+        "detail": "At 375px the page had no horizontal page overflow. The navigation menu expanded and its Journal link became visible after the transition."
+      }
+    ],
+    "limitations": [
+      "This is a small layout and navigation check, not a production performance benchmark or full accessibility audit.",
+      "We did not test editor save, premium features, starter-site import, WooCommerce, other plugins, updates, or support."
+    ],
+    "screenshots": [
+      {
+        "src": "/research/2026-12-02/neve-desktop.png",
+        "alt": "A sample WordPress core-block page in the free Neve theme on desktop",
+        "label": "Sample core-block page on desktop",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/research/2026-12-02/neve-mobile.png",
+        "alt": "The same sample page in the free Neve theme on mobile",
+        "label": "The same page on mobile",
+        "width": 375,
+        "height": 1456
+      }
+    ],
+    "evidenceHref": "/research/2026-12-02/neve-workflow.json"
+  }
 }

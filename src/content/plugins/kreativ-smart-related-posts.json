@@ -10,7 +10,7 @@
   "detailItems": [
     {
       "title": "Relevant posts, ready to show",
-      "body": "Match published posts by shared categories and tags. Display recommendations automatically after posts, or place them with a block or shortcode."
+      "body": "Match published posts using shared public taxonomies, including categories and tags. Optionally include pages and public custom post types. Display recommendations automatically, or use a block or shortcode."
     },
     {
       "title": "Make the layout your own",
@@ -23,8 +23,8 @@
   ],
   "ctaTitle": "Get the plugin",
   "ctaLines": [],
-  "lastUpdated": "November 23, 2026",
-  "lastUpdatedIso": "2026-11-23",
+  "lastUpdated": "December 2, 2026",
+  "lastUpdatedIso": "2026-12-02",
   "additionalSections": [
     {
       "title": "A small hands-on check",
@@ -63,12 +63,12 @@
     "If you want AI re-ranking, configure a WordPress AI provider and enable it explicitly."
   ],
   "release": {
-    "version": "1.2.3",
-    "updated": "2026-11-07",
+    "version": "1.3.0",
+    "updated": "2026-11-27",
     "wordpress": "5.8",
     "php": "7.4",
     "tested": "7.1.5",
-    "checked": "2026-11-23",
+    "checked": "2026-12-02",
     "source": "https://wordpress.org/plugins/kreativ-smart-related-posts/"
   },
   "screenshots": [

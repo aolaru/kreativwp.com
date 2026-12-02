@@ -1,0 +1,16 @@
+{
+  "title": "Kreativ Core Is Now on WordPress.org",
+  "description": "Kreativ Core is available as a free WordPress theme in the official theme directory.",
+  "metaDescription": "Kreativ Core is now available in the WordPress.org theme directory. Explore the free editorial WordPress theme.",
+  "published": "2026-12-02",
+  "publishedLabel": "December 2, 2026",
+  "tag": "Theme update",
+  "kind": "release",
+  "featured": true,
+  "intro": "Kreativ Core is now available in the WordPress.org theme directory. You can install it from your WordPress dashboard or preview it online.",
+  "sectionTitle": "Meet Kreativ Core",
+  "items": [
+    {"title":"A home for your work","body":"Kreativ Core is a free classic theme for journals, blogs, portfolios, and content-led websites. Its directory release includes editorial layouts, design variations, and block patterns.","href":"/products/kreativ-core/","linkLabel":"Explore Kreativ Core"},
+    {"title":"Install from WordPress","body":"Open Appearance → Themes → Add New Theme, search for Kreativ Core, and install it. The directory release and GitHub source can have different version numbers.","href":"https://wordpress.org/themes/kreativ-core/","linkLabel":"View the official listing"}
+  ]
+}

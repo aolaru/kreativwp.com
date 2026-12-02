@@ -1,14 +1,14 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 
-const products = ["kreativ-report-broken-link", "kreativ-broken-image-finder", "kreativ-smart-related-posts"].map((id) => ({ id, ...JSON.parse(fs.readFileSync(`src/content/plugins/${id}.json`, "utf8")) }));
+const products = ["kreativ-report-broken-link", "kreativ-broken-image-finder", "kreativ-internal-links-audit", "kreativ-smart-related-posts"].map((id) => ({ id, ...JSON.parse(fs.readFileSync(`src/content/plugins/${id}.json`, "utf8")) }));
 
 test("the personal homepage introduces Kreativ Core and the live plugins", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".hero .tagline")).toContainText("Hi, I’m Andrei.");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("WordPress, with care.");
   await expect(page.locator(".home-core")).toContainText("Kreativ Core");
-  await expect(page.locator(".home-core img")).toHaveAttribute("alt", /artwork/i);
+  await expect(page.locator(".home-core img")).toHaveAttribute("alt", /sample journal/i);
   await expect(page.locator(".home-core a").first()).toHaveAttribute("href", "/products/kreativ-core/");
   for (const product of products) {
     const card = page.locator(".home-product").filter({ has: page.getByRole("heading", { name: product.name, exact: true }) });
