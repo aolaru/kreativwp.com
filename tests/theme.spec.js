@@ -103,7 +103,7 @@ test("theme and plugin libraries use the visual discovery cards", async ({ page 
 
 test("homepage curates latest research and KreativWP products", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Little tools. Real relief." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Helpful tools for a smoother WordPress." })).toBeVisible();
   await expect(page.locator(".home-product")).toHaveCount(4);
   await expect(page.locator("#latest-theme-title")).toBeVisible();
   await expect(page.locator("#latest-plugin-title")).toBeVisible();

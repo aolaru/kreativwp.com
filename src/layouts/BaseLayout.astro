@@ -17,6 +17,7 @@ type Props = {
   heroTagline: string;
   heroImageSrc: string;
   heroImageAlt: string;
+  heroIllustrationSrc?: string;
   currentPath?: string;
   structuredData?: string;
 };
@@ -37,6 +38,7 @@ const {
   heroTagline,
   heroImageSrc,
   heroImageAlt,
+  heroIllustrationSrc,
   currentPath = "",
   structuredData
 } = Astro.props;
@@ -90,7 +92,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION |
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25656ed21c7d4f9c89164c724c8ca781"}'></script>
@@ -105,6 +107,10 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION |
         }
         const theme = saved || "light";
         document.documentElement.setAttribute("data-theme", theme);
+        const today = new Date();
+        if (today >= new Date(2026, 11, 1) && today < new Date(2027, 0, 11)) {
+          document.documentElement.setAttribute("data-season", "winter-2026");
+        }
       })();
     </script>
     <link rel="stylesheet" href="/style.css" />
@@ -151,6 +157,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION |
         <p class="eyebrow">{heroEyebrow}</p>
         <h1>{heroTitle}</h1>
         <p class="tagline">{heroTagline}</p>
+        {heroIllustrationSrc && <img class="hero-illustration" src={heroIllustrationSrc} alt="" width="720" height="480" fetchpriority="high" />}
       </header>
 
       <slot />

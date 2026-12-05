@@ -95,5 +95,23 @@
     "caption": "A clear overview of your internal links.",
     "width": 1126,
     "height": 714
-  }
+  },
+  "example": {
+    "title": "An older article is hard to discover",
+    "body": "Run a complete refresh, review orphaned content, and inspect a suggested connection. Preview or add an eligible link, then check the result in the article."
+  },
+  "faq": [
+    {
+      "question": "Do scans change my posts?",
+      "answer": "No. A scan only analyzes stored content. A link is added or undone only when an authorized administrator takes that action."
+    },
+    {
+      "question": "Does an orphaned result mean the page is unreachable?",
+      "answer": "Not necessarily. The audit excludes menus, theme templates, rendered shortcodes, and page-builder metadata."
+    },
+    {
+      "question": "Can I undo a link?",
+      "answer": "Eligible insertions can be undone from History while the post remains unchanged. If it has changed, remove the inserted paragraph manually."
+    }
+  ]
 }

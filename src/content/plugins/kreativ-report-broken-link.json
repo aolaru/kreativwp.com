@@ -105,5 +105,23 @@
       "width": 1440,
       "height": 1230
     }
+  ],
+  "example": {
+    "title": "A reader spots a broken link",
+    "body": "A visitor uses the report button on an article. You review the page and any URL they supplied, fix the link, then resolve the report."
+  },
+  "faq": [
+    {
+      "question": "Does it scan links automatically?",
+      "answer": "No. It collects reports submitted by visitors; use a separate crawler for automatic link checks."
+    },
+    {
+      "question": "Can a visitor identify the exact link?",
+      "answer": "Yes. Enable the optional broken URL field in settings; it is disabled by default."
+    },
+    {
+      "question": "Can I control where the button appears?",
+      "answer": "Yes. Choose enabled post types, button text, and placement before or after content."
+    }
   ]
 }

@@ -1,0 +1,172 @@
+.kreativ-hero {
+  padding: 3rem 1rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 10%, var(--color-bg)) 0%, color-mix(in srgb, var(--color-accent) 4%, var(--color-bg)) 100%);
+  border-radius: 22px;
+}
+
+.kreativ-hero-subtitle {
+  max-width: 650px;
+  margin: 0 auto 2.2rem;
+  color: var(--color-muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.kreativ-section {
+  padding: 1rem 0;
+  margin-bottom: 3rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-text) 3%, var(--color-bg)) 0%, color-mix(in srgb, var(--color-accent) 4%, var(--color-bg)) 100%);
+  border-radius: 22px;
+}
+
+.kreativ-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.kreativ-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.kreativ-view-all {
+  padding-right: 4px;
+  color: var(--color-brand);
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.kreativ-view-all:hover {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+.kreativ-content-card {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: color-mix(in srgb, var(--color-text) 3%, var(--color-bg));
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.kreativ-content-card:hover {
+  border-color: var(--color-brand);
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--color-text) 16%, transparent);
+  transform: translateY(-4px);
+}
+
+.kreativ-content-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kreativ-card-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.kreativ-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.kreativ-card-media:hover img {
+  transform: scale(1.06);
+}
+
+.kreativ-section .row {
+  gap: 1.25rem;
+}
+
+.kreativ-section .col-md-3,
+.kreativ-section .col-sm-6 {
+  padding: 0;
+}
+
+.kreativ-card-category {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.2rem 0.6rem;
+  color: #fff;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.kreativ-card-new {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  padding: 0.2rem 0.5rem;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--color-brand);
+  border-radius: 999px;
+}
+
+.kreativ-content-card h3 {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kreativ-card-animate {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: kreativFadeUp 0.6s ease forwards;
+}
+
+.kreativ-card-animate:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.kreativ-card-animate:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.kreativ-card-animate:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes kreativFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kreativ-fallback-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 12%, var(--color-bg)), color-mix(in srgb, var(--color-accent) 12%, var(--color-bg)));
+}
+
+@media (max-width: 767px) {
+  .kreativ-section-title {
+    font-size: 1.4rem;
+  }
+}

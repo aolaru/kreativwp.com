@@ -100,5 +100,23 @@
     "caption": "Preview and customize the related-posts block; example titles are shown",
     "width": 1440,
     "height": 505
-  }
+  },
+  "example": {
+    "title": "A reader finishes an article",
+    "body": "The plugin can place related content after the post, using shared taxonomy terms. Review the output and adjust its layout or editorial choices."
+  },
+  "faq": [
+    {
+      "question": "Do I need AI or an API key?",
+      "answer": "No. Taxonomy-based matching works without AI. Re-ranking is optional and disabled by default."
+    },
+    {
+      "question": "Can I choose where related posts appear?",
+      "answer": "Use automatic placement, a block, or a shortcode, and review the settings for the content types you enable."
+    },
+    {
+      "question": "What if my theme already shows related posts?",
+      "answer": "Disable one related-post section or use manual placement to avoid showing duplicate lists."
+    }
+  ]
 }

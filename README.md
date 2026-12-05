@@ -124,3 +124,10 @@ To enable the optional Google Analytics event integration, set the GitHub Action
 ### Product version checks
 
 Run `npm run check:products` to compare the Kreativ product pages against the WordPress.org directory and Kreativ Core's GitHub source. The weekly GitHub Actions diagnostic runs the same check. A mismatch or unavailable source causes a failed diagnostic for editorial review; it does not change content or claim a release was tested. Check features, screenshots, and compatibility before updating the website.
+
+
+### Kreativ Core demo
+
+The read-only sample site at `/demo/kreativ-core/` is static HTML rendered from the WordPress.org Kreativ Core 1.0.23 release in an isolated WordPress 7.1.5 test site. Its sample journal, artwork, and text are fictional. Theme navigation and dark mode work; search, comments, and editing are deliberately omitted because this is not a running WordPress installation. The theme files include their original GPL license.
+
+The export script `scripts/export-kreativ-core-demo.mjs` accepts a disposable WordPress root and a loopback URL. It expects the sample fixture and article IDs produced by `scripts/kreativ-core-demo-fixture.php` on a fresh local `kreativ_core_demo` database, together with featured-image attachments. The fixture requires `KREATIVWP_DEMO_LAB=1` and refuses non-loopback sites; it deletes default posts. The exporter only accepts the 1.0.23 theme release. It copies public theme assets and sample uploads, rewrites links to static routes, and removes unavailable server features. Review the generated site and run the website checks before publishing it.

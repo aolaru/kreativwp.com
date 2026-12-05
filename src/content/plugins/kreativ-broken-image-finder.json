@@ -107,5 +107,23 @@
       "width": 1200,
       "height": 674
     }
+  ],
+  "example": {
+    "title": "An image disappears after a migration",
+    "body": "Run a scan, open a finding to verify the URL and source field, repair the affected content, and recheck it. For eligible featured images, preview a replacement before accepting it."
+  },
+  "faq": [
+    {
+      "question": "Does it change images automatically?",
+      "answer": "No. The scan reports findings. A featured-image preview only changes an image after an administrator accepts it."
+    },
+    {
+      "question": "Does it check custom fields?",
+      "answer": "Yes. It checks supported custom-field values and reports the field name. Theme-generated and other unsupported locations may be outside the scan."
+    },
+    {
+      "question": "Is AI required?",
+      "answer": "No. Local title-card previews use PHP GD. AI artwork is optional and requires a compatible configured provider."
+    }
   ]
 }

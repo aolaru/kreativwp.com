@@ -32,6 +32,8 @@ const plugins = defineCollection({
     }).optional(),
     release: z.object({ version: z.string(), updated: z.string(), wordpress: z.string(), php: z.string(), tested: z.string(), checked: z.string(), source: z.string().url() }).optional(),
     quickStart: z.array(z.string()).optional(),
+    example: z.object({ title: z.string(), body: z.string() }).optional(),
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
     screenshots: z.array(z.object({ src: z.string(), alt: z.string(), label: z.string(), width: z.number(), height: z.number() })).optional(),
     supportingLinks: z
       .array(

@@ -1,0 +1,8 @@
+---
+import { readFile } from "node:fs/promises";
+export function getStaticPaths() {
+  return ["about", "journal/morning", "journal/studio", "journal/notes"].map((slug) => ({ params: { slug } }));
+}
+const html = await readFile(`${process.cwd()}/src/demo/kreativ-core/${Astro.params.slug}/index.html`, "utf8");
+---
+<Fragment set:html={html} />

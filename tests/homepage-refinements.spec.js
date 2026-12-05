@@ -5,8 +5,8 @@ const products = ["kreativ-report-broken-link", "kreativ-broken-image-finder", "
 
 test("the personal homepage introduces Kreativ Core and the live plugins", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".hero .tagline")).toContainText("Hi, I’m Andrei.");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("WordPress, with care.");
+  await expect(page.locator(".hero .eyebrow")).toContainText("Hi, I’m Andrei.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thoughtful tools and themes for WordPress.");
   await expect(page.locator(".home-core")).toContainText("Kreativ Core");
   await expect(page.locator(".home-core img")).toHaveAttribute("alt", /sample journal/i);
   await expect(page.locator(".home-core a").first()).toHaveAttribute("href", "/products/kreativ-core/");
@@ -87,4 +87,13 @@ test("product buttons retain accessible contrast in both themes", async ({ page 
     if (mode === "dark") await page.getByRole("button", { name: "Switch to dark theme" }).click();
     expect(await contrast()).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+test("winter accents end after 10 January 2027", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2027, 0, 10, 12));
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-season", "winter-2026");
+  await page.clock.setFixedTime(new Date(2027, 0, 11, 12));
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-season", "winter-2026");
 });

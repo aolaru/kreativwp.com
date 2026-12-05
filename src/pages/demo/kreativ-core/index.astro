@@ -1,0 +1,5 @@
+---
+import { readFile } from "node:fs/promises";
+const html = await readFile(`${process.cwd()}/src/demo/kreativ-core/index.html`, "utf8");
+---
+<Fragment set:html={html} />

@@ -1,0 +1,17 @@
+<?php
+// This fixture deletes default posts and must only run in a disposable local lab.
+$host = wp_parse_url(home_url(), PHP_URL_HOST);
+if (getenv('KREATIVWP_DEMO_LAB') !== '1' || !in_array($host, ['127.0.0.1', 'localhost'], true) || DB_NAME !== 'kreativ_core_demo') {
+    throw new RuntimeException('Use only the explicitly marked local kreativ_core_demo database.');
+}
+wp_delete_post(1,true); wp_delete_post(2,true); wp_delete_post(3,true);
+update_option('blogname','The Quiet Edit'); update_option('blogdescription','Ideas for a more thoughtful everyday'); update_option('blog_public',0);
+$category = wp_insert_term('Journal','category'); $cat = is_wp_error($category) ? get_cat_ID('Journal') : $category['term_id'];
+$articles=[
+ ['A slower way to begin','morning','On choosing a little more room for attention.','A considered morning does not need a complicated routine. Begin with a few quiet minutes, a notebook, and the space to notice what matters.','Make space for the ordinary','A good day can begin with small things: an open window, a cup of coffee, or a page of ideas. The point is not to do more, but to be present for what is already there.'],
+ ['Notes from the studio','studio','A few thoughts on making, learning, and showing up.','Creative work has its own rhythm. Some days are for collecting ideas; others are for turning them into something you can share.','A practice that grows','Keep what is useful, leave room for experiments, and let each project teach you something new. Progress is often quieter than we expect.'],
+ ['A little more room to think','notes','Simple ways to make space for your best ideas.','Ideas have a habit of appearing when we leave a little room in the day. A walk or an unhurried conversation can change the shape of a problem.','Notice what stays with you','Write down the questions that keep returning. They can become the starting point for the next piece of work, or simply a reminder to pay attention.']
+];
+foreach($articles as $item){[$title,$slug,$excerpt,$intro,$heading,$body]=$item;$content='<!-- wp:paragraph --><p>'.esc_html($intro).'</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">'.esc_html($heading).'</h2><!-- /wp:heading --><!-- wp:paragraph --><p>'.esc_html($body).'</p><!-- /wp:paragraph -->'; $id=wp_insert_post(['post_type'=>'post','post_status'=>'publish','post_title'=>$title,'post_name'=>$slug,'post_excerpt'=>$excerpt,'post_content'=>$content,'post_category'=>[$cat],'comment_status'=>'closed']);echo $slug.':'.$id."\n";}
+$about=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'About','post_name'=>'about','comment_status'=>'closed','post_content'=>'<!-- wp:paragraph --><p>The Quiet Edit is a fictional journal about thoughtful work and everyday inspiration. It is a sample site built with the Kreativ Core WordPress theme.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">A little more space</h2><!-- /wp:heading --><!-- wp:paragraph --><p>We share stories, notes, and ideas for a slower and more creative life.</p><!-- /wp:paragraph -->']);
+$menu=wp_create_nav_menu('Demo menu');foreach([[home_url('/'),'Journal'],[get_permalink($about),'About']] as [$url,$title]) wp_update_nav_menu_item($menu,0,['menu-item-title'=>$title,'menu-item-url'=>$url,'menu-item-type'=>'custom','menu-item-status'=>'publish']);set_theme_mod('nav_menu_locations',array_fill_keys(array_keys(get_registered_nav_menus()),$menu)); echo 'about:'.$about."\n";
