@@ -34,6 +34,10 @@
     {
       "label": "Read the historical 1.2.0 workflow checks and limitations",
       "href": "/research/2026-10-09/plugins/plugin-workflows.json"
+    },
+    {
+      "label": "Guide: Find broken images in WordPress",
+      "href": "/guides/find-broken-images/"
     }
   ],
   "lastUpdated": "December 2, 2026",

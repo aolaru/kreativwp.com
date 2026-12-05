@@ -1,0 +1,61 @@
+{
+  "title": "How to Find Orphaned Content in WordPress",
+  "description": "Find posts and pages with few or no internal content links, review where they belong, and connect them thoughtfully.",
+  "metaDescription": "Learn how to find orphaned WordPress content, review internal-link suggestions, and add useful links with editorial control.",
+  "category": "Maintenance guide",
+  "updated": "2026-12-06",
+  "updatedLabel": "December 6, 2026",
+  "featured": true,
+  "isPlaceholder": false,
+  "intro": "An orphaned post is content with no incoming links detected within the scope of an audit. That does not automatically mean visitors cannot reach it: menus, templates, search, or page builders may provide links outside the audit. Use the report as a starting point for an editorial review.",
+  "sections": [
+    {
+      "title": "1. Choose what to audit",
+      "body": "Install Kreativ Link Audit and Editorial Suggestions from Plugins → Add New Plugin and activate it, preferably on staging first. Open Internal Links Manager → Settings and choose the public post types you want to analyze. Start with posts and pages that visitors should still be able to find."
+    },
+    {
+      "title": "2. Run a complete refresh",
+      "body": "Open Internal Links Manager → Dashboard and select Complete refresh. When the scan finishes, look at the orphaned content and low-link reports. Scanning analyzes stored content and does not change your posts.",
+      "image": {
+        "src": "/images/kreativ-link-audit/screenshot-1.jpg",
+        "alt": "Internal Links Manager dashboard with scan status and link overview",
+        "caption": "The dashboard shows scan status and the internal-link overview.",
+        "width": 1126,
+        "height": 714
+      }
+    },
+    {
+      "title": "3. Review each finding in context",
+      "body": "Open the reported page and check whether it should remain public, be updated, or be retired. The audit checks stored content links; it does not analyze navigation menus, theme templates, rendered shortcodes, or page-builder metadata. A reported page may therefore be reachable through another route.",
+      "image": {
+        "src": "/images/kreativ-link-audit/screenshot-3.jpg",
+        "alt": "Orphaned content report with filters and suggested links",
+        "caption": "Review the orphaned content report and its suggested connections.",
+        "width": 1126,
+        "height": 850
+      }
+    },
+    {
+      "title": "4. Choose a useful place for a link",
+      "body": "Look for a related article where a link would help a reader take the next step. Review the plugin’s suggestions, which use signals such as titles, categories, tags, and content. Suggestions are editorial starting points, not proof of relevance or a guarantee of higher search rankings."
+    },
+    {
+      "title": "5. Add, check, and revisit",
+      "body": "Preview a suggestion or add an eligible high-scoring link as an authorized administrator. The plugin inserts it as a separate paragraph without replacing existing text. Open the source post and check that the link makes sense. History can undo an eligible insertion while the post remains unchanged; otherwise remove it manually. Run another scan after a substantial editorial cleanup."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "Explore Kreativ Link Audit and Editorial Suggestions",
+      "href": "/plugins/kreativ-internal-links-audit/"
+    },
+    {
+      "label": "Find broken images in WordPress",
+      "href": "/guides/find-broken-images/"
+    },
+    {
+      "label": "Get in touch for help",
+      "href": "/contact/"
+    }
+  ]
+}

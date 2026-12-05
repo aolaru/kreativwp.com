@@ -113,5 +113,11 @@
       "question": "Can I undo a link?",
       "answer": "Eligible insertions can be undone from History while the post remains unchanged. If it has changed, remove the inserted paragraph manually."
     }
+  ],
+  "supportingLinks": [
+    {
+      "label": "Guide: Find orphaned content in WordPress",
+      "href": "/guides/find-orphaned-content/"
+    }
   ]
 }

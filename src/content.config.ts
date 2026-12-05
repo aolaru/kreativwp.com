@@ -211,7 +211,7 @@ const guides = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/guides" }),
   schema: editorialBase.extend({
     intro: z.string(),
-    sections: z.array(z.object({ title: z.string(), body: z.string() })),
+    sections: z.array(z.object({ title: z.string(), body: z.string(), image: z.object({ src: z.string(), alt: z.string(), caption: z.string(), width: z.number(), height: z.number() }).optional() })),
     relatedLinks: z.array(z.object({ label: z.string(), href: z.string() })).optional()
   })
 });
