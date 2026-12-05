@@ -47,5 +47,5 @@ test('Kreativ Core is discoverable as a free theme and links to its directory re
   await page.goto('/products/kreativ-core/');
   await expect(page.getByRole('link',{name:'Get the free theme ↗'})).toHaveAttribute('href','https://wordpress.org/themes/kreativ-core/');
   await expect(page.locator('.core-facts')).toContainText('1.0.23');
-  await expect(page.locator('.core-facts')).toContainText('1.1.0');
+  await expect(page.locator('.core-facts')).toContainText('1.1.1');
 });

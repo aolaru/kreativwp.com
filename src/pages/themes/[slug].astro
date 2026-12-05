@@ -11,6 +11,11 @@ import { relatedProfiles } from "../../data/related";
 export async function getStaticPaths() { const entries = await getCollection("themeReviews"); return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
 const { entry } = Astro.props;
 const affiliate = getAffiliateLink(entry.data.affiliateId);
+const editorialNotes: Record<string, string> = {
+  generatepress: "I’d start here if you enjoy shaping a site carefully in the block editor. Check whether its approach fits your workflow before adding extras.",
+  astra: "I’d look at Astra if you want a wide choice of starting templates. Decide which editor you prefer before choosing one.",
+  blocksy: "I’d explore Blocksy if you like adjusting the look of a site in the Customizer. Try the controls with your own content first."
+};
 ---
 <BaseLayout ogImageSrc={entry.data.ownProduct ? "/images/social/kreativ-core.png" : undefined} ogImageAlt={entry.data.ownProduct ? "Kreativ Core theme by Kreativ WP" : undefined} title={`${entry.data.title} | KreativWP`} description={entry.data.metaDescription} canonicalPath={`/themes/${entry.id}/`} robots={entry.data.isPlaceholder ? "noindex,follow" : undefined} mainClass="review-page" heroEyebrow={entry.data.ownProduct ? "WordPress theme · by KreativWP" : "Theme review"} heroTitle={entry.data.themeName} heroTagline={entry.data.description} heroImageSrc="/kreativ-wp-logo-128.svg" heroImageAlt="KreativWP logo" currentPath="/themes/">
   <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Themes", href: "/themes/" }, { label: entry.data.themeName }]} />
@@ -19,7 +24,7 @@ const affiliate = getAffiliateLink(entry.data.affiliateId);
     <div class="product-install"><a class="button-like button-like--primary" href="/products/kreativ-core/">Explore the full product page</a><a class="text-action" href="/demo/kreativ-core/">Explore the demo →</a><a class="text-action" href={entry.data.officialUrl} target="_blank" rel="noopener noreferrer">Get it on WordPress.org ↗</a></div>
     {entry.data.thumbnail && <figure class="core-theme-art"><img src={entry.data.thumbnail} alt={entry.data.thumbnailAlt} width="1200" height="900" /><figcaption>Theme artwork</figcaption></figure>}
     <section class="editorial-section" aria-labelledby="core-overview-title"><h2 id="core-overview-title">A home for your ideas.</h2><p class="section-intro">{entry.data.bestFor}</p><dl class="fact-grid"><div><dt>Developer</dt><dd>{entry.data.developer}</dd></div><div><dt>Availability</dt><dd>{entry.data.freeVersion}</dd></div><div><dt>License</dt><dd>GPL-2.0-or-later</dd></div></dl></section>
-    <section class="editorial-section" aria-labelledby="core-preview-title"><h2 id="core-preview-title">See Kreativ Core in use</h2><p class="section-intro">A sample journal on a local WordPress installation, using Kreativ Core 1.0.22.</p><figure class="core-theme-art"><a href="/images/kreativ-core/desktop.png"><img src="/images/kreativ-core/desktop.png" alt="Sample journal using Kreativ Core on desktop" width="1440" height="1000" loading="lazy" /></a><figcaption>Sample content; the grey graphics are default image placeholders. <a href="/products/kreativ-core/#core-preview-title">See desktop and mobile screenshots</a></figcaption></figure></section>
+    <section class="editorial-section" aria-labelledby="core-preview-title"><h2 id="core-preview-title">See Kreativ Core in use</h2><p class="section-intro">A sample journal rendered with the published Kreativ Core 1.0.23 theme.</p><figure class="core-theme-art"><a href="/images/kreativ-core/demo-preview.webp"><img src="/images/kreativ-core/demo-preview.webp" alt="Sample journal using Kreativ Core on desktop" width="1440" height="1000" loading="lazy" /></a><figcaption>Sample content from the read-only theme demo. <a href="/products/kreativ-core/#core-preview-title">See desktop and mobile screenshots</a></figcaption></figure></section>
     <section class="editorial-section" aria-labelledby="core-highlights-title"><h2 id="core-highlights-title">What’s included</h2><ul class="check-list">{entry.data.highlights.map((item) => <li>{item}</li>)}</ul></section>
     <section class="editorial-section" aria-labelledby="core-source-title"><h2 id="core-source-title">Before you get started</h2><p class="section-intro">{entry.data.caveats}</p><p><a class="button-like" href="/products/kreativ-core/">See setup and theme details</a></p></section>
   </> : <>
@@ -29,6 +34,7 @@ const affiliate = getAffiliateLink(entry.data.affiliateId);
   </section>
   <EditorialByline date={entry.data.updated} label={entry.data.updatedLabel} />
   {entry.data.isPlaceholder ? <div class="editorial-notice" role="status">Editorial preview — this page is a transparent template for planned hands-on testing, not a completed recommendation.</div> : <div class="editorial-notice" role="status">Published {entry.data.researchMethod === "documented-research" ? "documentation research" : "hands-on review"} — scope and source links are shown below.</div>}
+  {editorialNotes[entry.id] && <aside class="editor-note" aria-label="A note from Andrei"><p class="section-label">A note from Andrei</p><p>{editorialNotes[entry.id]}</p><a class="text-action" href="/about/">About my approach →</a></aside>}
   <section class="verdict-panel" aria-labelledby="verdict-title">
     <p class="section-label">Our perspective</p><h2 id="verdict-title">Where it fits.</h2>
     <div class="verdict-panel__grid"><div><strong>Consider it for</strong><p>{entry.data.bestFor}</p></div><div><strong>Pause if</strong><p>{entry.data.caveats}</p></div><div><strong>Review status</strong><p>{entry.data.researchMethod === "hands-on" ? "Hands-on review" : "Documented research"} · last checked {entry.data.updatedLabel}</p></div></div>

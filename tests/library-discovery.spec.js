@@ -201,3 +201,20 @@ test("without JavaScript all profiles remain readable and filter controls stay h
   }
   await context.close();
 });
+
+test("quick filters stay in sync with advanced filters and shared URLs", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto('/themes/');
+  const quick = page.getByRole('button', { name: 'Free themes', exact: true });
+  await quick.click();
+  await expect(quick).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/filters=free/);
+  await page.locator('.library-filter__details summary').click();
+  await expect(page.getByRole('button', { name: 'Free', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Free', exact: true }).click();
+  await expect(quick).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('/plugins/');
+  await page.getByRole('button', { name: 'Manage images', exact: true }).click();
+  await expect(page.locator('[data-library-card]:visible').first()).toHaveAttribute('data-filters', /images/);
+  await expect(page).toHaveURL(/filters=images/);
+});

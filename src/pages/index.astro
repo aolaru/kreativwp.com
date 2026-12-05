@@ -12,6 +12,12 @@ const pluginCollection = await getCollection("pluginReviews");
 const themePicks = librarySelections.themes.slice(0, 3).map((id) => themeCollection.find((entry) => entry.id === id && !entry.data.isPlaceholder));
 const pluginPicks = librarySelections.plugins.slice(0, 3).map((id) => pluginCollection.find((entry) => entry.id === id && !entry.data.isPlaceholder && entry.data.recommendationType !== "research"));
 if (themePicks.some((entry) => !entry) || pluginPicks.some((entry) => !entry)) throw new Error("Homepage picks must refer to published profiles.");
+const productBenefits: Record<string, string> = {
+  "kreativ-report-broken-link": "Let visitors report broken links.",
+  "kreativ-broken-image-finder": "Find missing images on your site.",
+  "kreativ-internal-links-audit": "Find orphaned content and link opportunities.",
+  "kreativ-smart-related-posts": "Help readers discover related posts."
+};
 const liveProducts = (await getCollection("plugins"))
   .filter((entry) => entry.data.live)
   .sort((a, b) => a.data.sortOrder - b.data.sortOrder);
@@ -34,6 +40,8 @@ const structuredData = JSON.stringify({
     <a class="text-action home-about" href="/about/">A little about me <span aria-hidden="true">→</span></a>
   </section>
 
+  <aside class="home-personal-note" aria-label="A note from Andrei"><p>I make small tools and share what I learn, so building a WordPress site feels a little easier.</p><a class="text-action" href="/about/">Meet Andrei →</a></aside>
+
   <section class="home-products" aria-labelledby="products-title">
     <div class="homepage-feature__heading"><div><p class="section-label">Made by me</p><h2 id="products-title">A theme for your ideas.</h2></div><a class="text-action" href="/products/">Explore all products →</a></div>
     <article class="home-core">
@@ -44,7 +52,7 @@ const structuredData = JSON.stringify({
     <div class="home-product-grid">
       {liveProducts.map((entry) => <article class="home-product">
         <a href={`/plugins/${entry.id}/`} aria-label={`See ${entry.data.name} in action`}>{entry.data.homepageScreenshot ? <PreviewImage src={entry.data.homepageScreenshot.src} alt={entry.data.homepageScreenshot.alt} width={entry.data.homepageScreenshot.width} height={entry.data.homepageScreenshot.height} sizes="(max-width: 650px) calc(100vw - 40px), 450px" /> : entry.data.screenshots?.[0] ? <PreviewImage src={entry.data.screenshots[0].src} alt={entry.data.screenshots[0].alt} width={entry.data.screenshots[0].width} height={entry.data.screenshots[0].height} /> : <img src={entry.data.thumb} alt={entry.data.imageAlt} width="128" height="128" />}<span class="home-product__fallback" aria-hidden="true"><img src={entry.data.thumb} alt="" width="128" height="128" /></span></a>
-        <div class="home-product__body"><p class="section-label">Free WordPress plugin</p><h3>{entry.data.name}</h3><div class="product-edition__actions">{entry.data.downloadHref && <a class="button-like button-like--primary" href={entry.data.downloadHref} data-track="product_download" data-product={entry.id} aria-label={`Download free: ${entry.data.name}`}>Download free</a>}<a class="text-action" href={`/plugins/${entry.id}/`}>View product →</a></div></div>
+        <div class="home-product__body"><p class="section-label">Free WordPress plugin</p><h3>{entry.data.name}</h3><p class="home-product__benefit">{productBenefits[entry.id] || entry.data.cardMeta}</p><div class="product-edition__actions">{entry.data.downloadHref && <a class="button-like button-like--primary" href={entry.data.downloadHref} data-track="product_download" data-product={entry.id} aria-label={`Download free: ${entry.data.name}`}>Download free</a>}<a class="text-action" href={`/plugins/${entry.id}/`}>View product →</a></div></div>
       </article>)}
     </div>
   </section>

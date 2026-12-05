@@ -20,7 +20,7 @@
   "bestFor": "Blogs, journals, and portfolios that need a content-focused classic WordPress theme.",
   "researchMethod": "documented-research",
   "researchScope": "This product profile describes the theme's public source and documentation. Kreativ Core is developed by KreativWP, so this is not an independent review.",
-  "caveats": "The WordPress.org release is version 1.0.23; the GitHub source is version 1.1.0, checked December 2, 2026. Features may differ between releases. Test the theme with your own content and plugins.",
+  "caveats": "The WordPress.org release is version 1.0.23; the GitHub source is version 1.1.1, checked December 5, 2026. Features may differ between releases. Test the theme with your own content and plugins.",
   "thumbnail": "/kreativ-core-preview.png",
   "thumbnailAlt": "Kreativ Core theme artwork",
   "sources": [

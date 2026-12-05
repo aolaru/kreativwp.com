@@ -1782,3 +1782,33 @@ body { font-size-adjust: none; letter-spacing: 0; }
 @media (max-width: 650px) {
   [data-season="winter-2026"] .homepage .hero::after { top: auto; right: 5%; bottom: 8rem; font-size: .85rem; }
 }
+
+/* The same quieter language throughout the library and product pages. */
+body:not(:has(.homepage)) .hero h1 { font-size: clamp(2.6rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.035em; }
+.section-heading h2, .editorial-section > h2, .verdict-panel h2 { letter-spacing: -.035em; line-height: 1.12; }
+.library-filter { border: 1px solid var(--card-border); border-radius: 16px; background: var(--bg-alt); padding: 1.15rem; }
+.library-filter__toolbar input, .library-filter__toolbar select { border-radius: 8px; min-height: 44px; }
+.library-filter__quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .35rem 0 .4rem; }
+.library-filter__quick > span { color: var(--muted); font-size: .78rem; font-weight: 700; margin-right: .25rem; }
+.library-filter__quick .library-filter__button { min-height: 44px; }
+.library-filter__details summary { color: var(--accent-strong); }
+.library-filter__groups fieldset, .library-filter__empty { border-radius: 12px; }
+.theme-card, .plugin-card { background: var(--card); border-radius: 14px; }
+.review-overview, .verdict-panel, .card, .editorial-notice { border-radius: 16px; }
+.verdict-panel { border-top: 0; }
+.home-personal-note { align-items: center; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: space-between; margin: -2rem 0 3rem; padding: 1rem 1.2rem; background: var(--bg-alt); border-radius: 12px; }
+.home-personal-note p { color: var(--muted); font-size: .91rem; }
+.home-product__benefit { min-height: 2.8em; margin-top: .5rem; line-height: 1.4; }
+.editor-note { background: var(--bg-alt); border: 1px solid var(--card-border); border-radius: 16px; margin: 0 0 2rem; padding: 1.4rem; }
+.editor-note > p:not(.section-label) { color: var(--text); margin: .5rem 0; max-width: 70ch; }
+.core-page .core-artwork img, .core-page .core-demo img, .core-page .core-start, .core-page .core-features article { border-radius: 14px; }
+@media (max-width: 650px) {
+  .home-personal-note { margin: -1rem 0 2.5rem; }
+  .library-filter { padding: .9rem; }
+  .library-filter__toolbar { grid-template-columns: minmax(0, 1fr) minmax(110px, .75fr); gap: .6rem; }
+  .library-filter__toolbar label { font-size: .73rem; }
+  .library-filter__quick > span { width: 100%; }
+  .library-filter__quick .library-filter__button { font-size: .75rem; }
+  .home-product__benefit { min-height: 0; }
+}
+@media (max-width: 340px) { .library-filter__toolbar { grid-template-columns: 1fr; } }

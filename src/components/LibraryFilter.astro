@@ -3,11 +3,18 @@ import type { FilterGroup } from "../data/library";
 
 type Props = { id: string; groups: FilterGroup[]; resource: string; label: string };
 const { id, groups, resource, label } = Astro.props;
+const quickFilters = resource === "themes"
+  ? [{ value: "free", label: "Free themes" }, { value: "block-editor", label: "Block editing" }, { value: "portfolio", label: "For portfolios" }]
+  : [{ value: "forms", label: "Make forms" }, { value: "backups", label: "Back up a site" }, { value: "images", label: "Manage images" }, { value: "product", label: "Made by Kreativ" }];
 ---
 <div class="library-filter" data-library-filter hidden>
   <div class="library-filter__toolbar">
     <div><label for={`${id}-search`}>Search {resource} by name</label><input id={`${id}-search`} data-library-search type="search" placeholder={`Find a ${resource === "themes" ? "theme" : "plugin"}…`} autocomplete="off" /></div>
     <div><label for={`${id}-sort`}>Sort {resource}</label><select id={`${id}-sort`} data-library-sort><option value="editorial">Editorial picks</option><option value="name">Name: A–Z</option><option value="recent">Recently checked</option></select></div>
+  </div>
+  <div class="library-filter__quick" role="group" aria-label={`Quick ${resource} filters`}>
+    <span>Start with</span>
+    {quickFilters.map((filter) => <button class="library-filter__button" type="button" data-quick-filter={filter.value} aria-pressed="false">{filter.label}</button>)}
   </div>
   <details class="library-filter__details">
   <summary>Filter by fit</summary>
@@ -35,6 +42,7 @@ const { id, groups, resource, label } = Astro.props;
     if (!controls || !search || !sort || !grid || !loadMore || !empty || !status) return;
 
     const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>("[data-filter-value]"));
+    const quickButtons = Array.from(controls.querySelectorAll<HTMLButtonElement>("[data-quick-filter]"));
     const groups = Array.from(controls.querySelectorAll<HTMLElement>("[data-filter-group]")).map((group) => ({
       mode: group.dataset.filterMode,
       values: Array.from(group.querySelectorAll<HTMLButtonElement>("[data-filter-value]")).map((button) => button.dataset.filterValue || "")
@@ -89,6 +97,11 @@ const { id, groups, resource, label } = Astro.props;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
+      quickButtons.forEach((button) => {
+        const active = activeFilters.has(button.dataset.quickFilter || "");
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
       const visible = Math.min(limit, matching.length);
       const summary = controls.querySelector("summary");
       if (summary) summary.textContent = activeFilters.size ? `Filter by fit (${activeFilters.size} active)` : "Filter by fit";
@@ -102,6 +115,12 @@ const { id, groups, resource, label } = Astro.props;
       const value = button.dataset.filterValue || "all";
       if (value === "all") activeFilters.clear();
       else activeFilters.has(value) ? activeFilters.delete(value) : activeFilters.add(value);
+      update("pushState");
+    }));
+    quickButtons.forEach((button) => button.addEventListener("click", () => {
+      const value = button.dataset.quickFilter || "";
+      if (!validFilters.has(value)) return;
+      activeFilters.has(value) ? activeFilters.delete(value) : activeFilters.add(value);
       update("pushState");
     }));
     library.querySelectorAll<HTMLButtonElement>("[data-library-reset]").forEach((button) => button.addEventListener("click", () => {
