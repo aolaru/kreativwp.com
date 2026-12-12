@@ -3,8 +3,8 @@
   "description": "A practical maintenance workflow for locating broken WordPress images, confirming the cause, and repairing the underlying content or media path.",
   "metaDescription": "A practical KreativWP guide to finding and repairing broken images in WordPress without guessing at the underlying cause.",
   "category": "Maintenance guide",
-  "updated": "2026-12-06",
-  "updatedLabel": "December 6, 2026",
+  "updated": "2026-12-12",
+  "updatedLabel": "December 12, 2026",
   "featured": true,
   "isPlaceholder": false,
   "intro": "Missing images can make a page harder to understand and less trustworthy. The cause might be a deleted file, a stale URL after a migration, or a request that is temporarily blocked. Here is a practical way to find the affected content, check the cause, and repair it.",
@@ -36,12 +36,16 @@
       "body": "Open the affected page and inspect the image URL. A 404 may indicate a missing file or old path; a 403 or temporary server error can also reflect access rules or a blocked request. Check the URL and image source before replacing anything. If the problem follows a migration, compare the old domain, uploads path, and CDN settings."
     },
     {
-      "title": "4. Repair the underlying content",
-      "body": "If the file is in the Media Library, open its attachment and check the original file and required image size. Reconnect or replace the image in the relevant post, excerpt, custom field, or featured image. If a thumbnail size is missing, back up and test any regeneration on staging first. A changed image should retain useful, appropriate alt text."
+      "title": "4. Find images in custom fields and imported content",
+      "body": "Choose the custom-field source in the report and note the field name. Imported sites may store old HTML in a field such as legacy_content; ACF fields can store image URLs, attachment IDs, or nested values. Open the affected post and find that field in its editor or field plugin. Correct the reference where it is stored, then save. Some fields are hidden or managed by a plugin, so check that plugin's documentation and make a backup before editing unfamiliar data. The finder checks supported values, not every possible storage format or image created dynamically by a theme."
     },
     {
-      "title": "5. Recheck and make a small routine",
-      "body": "Save the affected content, return to the finding, and use Recheck. Visit the page in a normal browser session as well. Run another manual scan after a migration or major content import; the plugin does not schedule scans automatically. For eligible featured images, an administrator can preview a replacement before choosing whether to accept it."
+      "title": "5. Repair the image or preview a featured-image replacement",
+      "body": "For a missing Media Library file, check the original and the required image size; restore a backup or replace the reference in the relevant content or field. If a thumbnail size is missing, back up and test regeneration on staging first. For an eligible missing or broken featured image, an administrator can open the post editor's Feature Image Repair box and generate a preview. Template mode creates a local title card and requires PHP GD with PNG and FreeType support. Optional AI artwork requires a compatible, configured WordPress AI provider and sends post text and art direction to that provider. Only publicly published, password-free posts are eligible. Previews are stored in the Media Library and may be publicly accessible even before acceptance. Review the result and choose Accept Preview only if it is suitable; otherwise discard it. The scan itself does not change content."
+    },
+    {
+      "title": "6. Recheck and make a small routine",
+      "body": "Save the affected content, return to the finding, and use Recheck. Visit the page in a normal browser session as well, and confirm the replacement has appropriate alt text. Run another manual scan after a migration or major content import; the plugin does not schedule scans automatically."
     }
   ],
   "relatedLinks": [
