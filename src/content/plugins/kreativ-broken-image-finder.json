@@ -40,8 +40,8 @@
       "href": "/guides/find-broken-images/"
     }
   ],
-  "lastUpdated": "December 2, 2026",
-  "lastUpdatedIso": "2026-12-02",
+  "lastUpdated": "December 13, 2026",
+  "lastUpdatedIso": "2026-12-13",
   "additionalSections": [
     {
       "title": "A useful boundary",
@@ -52,13 +52,18 @@
         },
         {
           "title": "Optional AI and privacy",
-          "body": "Local title-card repair uses PHP GD with FreeType. AI artwork requires a compatible WordPress AI Client and a configured image-capable provider. When used, post text and art direction are sent to that provider; previews may be publicly accessible in the Media Library."
+          "body": "Local title-card repair uses PHP GD with working FreeType support. Version 1.3.2 checks font rendering and reports an error instead of saving a blank preview when rendering fails. AI artwork requires a compatible WordPress AI Client and a configured image-capable provider. When used, post text and art direction are sent to that provider; previews may be publicly accessible in the Media Library."
         }
       ]
     }
   ],
   "changelogTitle": "Recent Updates",
   "changelog": [
+    {
+      "date": "December 12, 2026",
+      "label": "Version 1.3.2",
+      "body": "Checks FreeType font rendering and reports failures instead of saving blank local title-card previews. Tested with WordPress 7.2."
+    },
     {
       "date": "May 10, 2026",
       "label": "Status refresh",
@@ -81,12 +86,12 @@
     "For an eligible featured-image finding, open the editor’s Feature Image Repair box, generate a preview, and accept it only if it is suitable."
   ],
   "release": {
-    "version": "1.3.1",
-    "updated": "2026-11-28",
+    "version": "1.3.2",
+    "updated": "2026-12-12",
     "wordpress": "5.0",
     "php": "7.4",
-    "tested": "7.1.5",
-    "checked": "2026-12-02",
+    "tested": "7.2",
+    "checked": "2026-12-13",
     "source": "https://wordpress.org/plugins/kreativ-broken-image-finder/"
   },
   "screenshots": [
